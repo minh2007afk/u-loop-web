@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U-loop — Chợ trao đổi &amp; mua bán đồ cũ cho sinh viên ULIS</title>
+  <meta
+    name="description"
+    content="U-loop là nền tảng kết nối sinh viên ULIS mua bán, trao đổi đồ dùng cũ an toàn, minh bạch, tiết kiệm chi phí và hướng tới tiêu dùng bền vững."
+  />
+  <link rel="icon" type="image/jpeg" href="./media/logo.jpg" />
+
+  <!-- Google Fonts: Be Vietnam Pro, Montserrat & Nunito Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Montserrat:wght@600;700;800&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- ================= HEADER / STICKY NAVBAR ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar__inner">
+      <a href="#top" class="navbar__brand" aria-label="Trang chủ U-loop">
+        <img
+          src="./media/logo.jpg"
+          alt="Logo U-loop"
+          class="navbar__logo"
+          width="46"
+          height="46"
+        />
+        <div class="navbar__brand-text">
+          <span class="navbar__title">U-loop</span>
+          <span class="navbar__tagline">U pass. U share. U care.</span>
+        </div>
+      </a>
+
+      <nav class="navbar__nav" id="navMenu" aria-label="Điều hướng chính">
+        <ul class="navbar__links">
+          <li><a href="#kham-pha" class="navbar__link">Khám phá</a></li>
+          <li><a href="#gioi-thieu" class="navbar__link">Giới thiệu</a></li>
+          <li><a href="#loi-ich" class="navbar__link">Lợi ích</a></li>
+          <li><a href="#danh-gia" class="navbar__link">Đánh giá</a></li>
+          <li><a href="#lien-he" class="navbar__link">Liên hệ</a></li>
+        </ul>
+        <div class="navbar__mobile-actions">
+          <button type="button" class="btn btn--verify navbar__verify-mobile" data-open-verify-modal>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span data-verify-btn-label>Xác thực SV</span>
+          </button>
+          <button type="button" class="btn btn--cta navbar__cta-mobile" data-open-post-modal>
+            <span class="btn__plus" aria-hidden="true">+</span> Đăng sản phẩm
+          </button>
+        </div>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn btn--verify navbar__verify" data-open-verify-modal title="Demo xác thực thẻ sinh viên ULIS">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span data-verify-btn-label>Xác thực SV</span>
+        </button>
+        <button type="button" class="btn btn--cta navbar__cta" data-open-post-modal>
+          <span class="btn__plus" aria-hidden="true">+</span> Đăng sản phẩm
+        </button>
+        <button
+          type="button"
+          class="navbar__toggle"
+          id="navToggle"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            Dành riêng cho cộng đồng sinh viên ULIS
+          </div>
+
+          <h1 class="hero__title">
+            Trao đổi &amp; mua bán đồ cũ
+            <span class="hero__highlight">an toàn, minh bạch</span>
+            ngay trong khuôn viên ULIS
+          </h1>
+
+          <p class="hero__desc">
+            <strong>U-loop</strong> kết nối sinh viên các khóa mua lại giáo trình, đồ học tập,
+            quần áo, đồ điện tử và vật dụng sinh hoạt với mức giá tiết kiệm — kéo dài vòng đời
+            mỗi món đồ và lan tỏa lối sống xanh bền vững.
+          </p>
+
+          <div class="hero__cta-group">
+            <button type="button" class="btn btn--cta btn--lg" data-open-post-modal>
+              <span class="btn__plus" aria-hidden="true">+</span> Đăng sản phẩm ngay
+            </button>
+            <a href="#kham-pha" class="btn btn--outline btn--lg">
+              Khám phá chợ đồ cũ
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero__trust">
+            <div class="trust-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+              <span>Định hướng xác thực thẻ SV</span>
+            </div>
+            <div class="trust-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+                <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                <line x1="15" y1="9" x2="15.01" y2="9"></line>
+              </svg>
+              <span>Cộng đồng ULIS thân thiện</span>
+            </div>
+            <div class="trust-pill">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+              </svg>
+              <span>Tiêu dùng xanh bền vững</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Carousel -->
+        <div class="hero__visual">
+          <div class="carousel" id="heroCarousel" role="region" aria-roledescription="carousel" aria-label="Hình ảnh giới thiệu U-loop">
+            <div class="carousel__viewport">
+              <div class="carousel__track" id="carouselTrack">
+                <div class="carousel__slide is-active">
+                  <img
+                    src="./media/1.png"
+                    alt="U-loop - U pass. U share. U care. Sinh viên trao đổi và thanh lý đồ cũ"
+                    class="carousel__img"
+                  />
+                  <div class="carousel__caption">
+                    <span>U pass. U share. U care.</span>
+                  </div>
+                </div>
+                <div class="carousel__slide">
+                  <img
+                    src="./media/2.png"
+                    alt="Cộng đồng sinh viên ULIS vui vẻ trao đổi đồ dùng cùng U-loop"
+                    class="carousel__img"
+                    loading="lazy"
+                  />
+                  <div class="carousel__caption">
+                    <span>Kết nối sinh viên các khóa ULIS</span>
+                  </div>
+                </div>
+                <div class="carousel__slide">
+                  <img
+                    src="./media/3.png"
+                    alt="Tìm kiếm và trao đổi đồ cũ tiện lợi trên nền tảng U-loop"
+                    class="carousel__img"
+                    loading="lazy"
+                  />
+                  <div class="carousel__caption">
+                    <span>Giao dịch thuận tiện, thông tin rõ ràng</span>
+                  </div>
+                </div>
+                <div class="carousel__slide carousel__slide--contain">
+                  <img
+                    src="./media/4.jpg"
+                    alt="Mua đồ cũ, bán đồ cũ, trao đổi đồ — Tiết kiệm tài nguyên, giảm thiểu rác thải"
+                    class="carousel__img"
+                    loading="lazy"
+                  />
+                  <div class="carousel__caption">
+                    <span>Swap • Borrow • Reuse cùng U-loop</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="carousel__btn carousel__btn--prev" id="carouselPrev" aria-label="Ảnh trước">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Ảnh tiếp theo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+
+            <div class="carousel__dots" id="carouselDots" role="tablist" aria-label="Chọn ảnh banner">
+              <button type="button" class="carousel__dot is-active" data-slide="0" role="tab" aria-selected="true" aria-label="Ảnh 1"></button>
+              <button type="button" class="carousel__dot" data-slide="1" role="tab" aria-selected="false" aria-label="Ảnh 2"></button>
+              <button type="button" class="carousel__dot" data-slide="2" role="tab" aria-selected="false" aria-label="Ảnh 3"></button>
+              <button type="button" class="carousel__dot" data-slide="3" role="tab" aria-selected="false" aria-label="Ảnh 4"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MARKETPLACE PLACEHOLDER SECTION ================= -->
+    <section class="section marketplace" id="kham-pha">
+      <div class="container">
+        <div class="section__header section__header--split">
+          <div>
+            <span class="section__eyebrow">Khám phá ngay</span>
+            <h2 class="section__title">Chợ đồ cũ ULIS</h2>
+            <p class="section__subtitle">
+              Tìm kiếm nhanh theo danh mục với đầy đủ thông tin cơ bản, hình ảnh, giá bán và tình trạng sử dụng.
+            </p>
+          </div>
+          <button type="button" class="btn btn--cta" data-open-post-modal>
+            <span class="btn__plus" aria-hidden="true">+</span> Đăng sản phẩm của bạn
+          </button>
+        </div>
+
+        <!-- Search, Category Filter & Price Sort Controls -->
+        <div class="marketplace__controls">
+          <div class="marketplace__top-bar">
+            <div class="search-box">
+              <svg class="search-box__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="marketplaceSearch"
+                class="search-box__input"
+                placeholder="Tìm giáo trình, máy tính Casio, đèn bàn, hoodie, kệ sách..."
+                aria-label="Tìm kiếm sản phẩm trên U-loop"
+                autocomplete="off"
+              />
+              <button type="button" class="search-box__clear" id="searchClearBtn" aria-label="Xóa từ khóa" hidden>
+                &times;
+              </button>
+            </div>
+
+            <div class="sort-box">
+              <label for="marketplaceSort" class="sort-box__label">Sắp xếp:</label>
+              <select id="marketplaceSort" class="sort-box__select" aria-label="Sắp xếp sản phẩm theo giá">
+                <option value="newest">Mới nhất</option>
+                <option value="price-asc">Giá: Thấp đến cao</option>
+                <option value="price-desc">Giá: Cao đến thấp</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="marketplace__filter-row">
+            <div class="category-bar" id="categoryBar" role="tablist" aria-label="Bộ lọc danh mục sản phẩm">
+              <button type="button" class="category-chip is-active" data-category="all" role="tab" aria-selected="true">
+                Tất cả
+              </button>
+              <button type="button" class="category-chip" data-category="Sách và giáo trình" role="tab" aria-selected="false">
+                Sách và giáo trình
+              </button>
+              <button type="button" class="category-chip" data-category="Đồ dùng học tập" role="tab" aria-selected="false">
+                Đồ dùng học tập
+              </button>
+              <button type="button" class="category-chip" data-category="Đồ điện tử" role="tab" aria-selected="false">
+                Đồ điện tử
+              </button>
+              <button type="button" class="category-chip" data-category="Quần áo" role="tab" aria-selected="false">
+                Quần áo
+              </button>
+              <button type="button" class="category-chip" data-category="Đồ dùng sinh hoạt" role="tab" aria-selected="false">
+                Đồ dùng sinh hoạt
+              </button>
+            </div>
+
+            <div class="marketplace__result-meta" id="marketplaceResultCount" aria-live="polite">
+              Đang tải sản phẩm...
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Product Grid -->
+        <div class="product-grid" id="productGrid" aria-label="Danh sách sản phẩm chợ đồ cũ ULIS"></div>
+
+        <!-- Empty State -->
+        <div class="marketplace__empty" id="marketplaceEmpty" hidden>
+          <div class="marketplace__empty-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3>Không tìm thấy sản phẩm phù hợp</h3>
+          <p>Thử đổi từ khóa tìm kiếm hoặc chọn lại danh mục "Tất cả" nhé.</p>
+          <button type="button" class="btn btn--outline" id="resetFilterBtn">Xóa bộ lọc</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO GIỚI THIỆU SECTION ================= -->
+    <section class="section intro-video" id="gioi-thieu">
+      <div class="container intro-video__grid">
+        <div class="intro-video__player-wrap">
+          <div class="video-card">
+            <video
+              class="video-card__video"
+              controls
+              preload="metadata"
+              playsinline
+              poster="./media/1.png"
+            >
+              <source src="./media/video_mo_ta.mp4" type="video/mp4" />
+              Trình duyệt của bạn không hỗ trợ phát video HTML5.
+            </video>
+          </div>
+          <p class="video-card__hint">Nhấn nút phát để xem video giới thiệu về nền tảng U-loop</p>
+        </div>
+
+        <div class="intro-video__content">
+          <span class="section__eyebrow">Về nền tảng U-loop</span>
+          <h2 class="section__title">Một nền tảng chung cho sinh viên ULIS trao đổi đồ cũ</h2>
+          <p class="intro-video__text">
+            U-loop là website giúp kết nối sinh viên có nhu cầu trao đổi, mua bán đồ dùng cũ; đồng
+            thời đảm bảo tính an toàn, minh bạch về thông tin và tối ưu hóa sự tiện lợi trong quá
+            trình giao dịch.
+          </p>
+          <p class="intro-video__text">
+            Website dự kiến cho phép người dùng đăng bán, tìm kiếm và lựa chọn sản phẩm theo các
+            danh mục như <strong>sách và giáo trình</strong>, <strong>đồ dùng học tập</strong>,
+            <strong>đồ điện tử</strong>, <strong>quần áo</strong> và <strong>đồ dùng sinh hoạt</strong>.
+            Mỗi sản phẩm được cung cấp thông tin cơ bản, hình ảnh, giá bán và tình trạng sử dụng để
+            người mua dễ dàng tham khảo.
+          </p>
+
+          <ul class="intro-video__highlights">
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span>Thông tin sản phẩm rõ ràng: hình ảnh, giá bán và tình trạng sử dụng.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span>Tích hợp đánh giá và báo cáo người dùng giúp nâng cao tính minh bạch.</span>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <span>Xây dựng không gian trao đổi thân thiện, dành riêng cho sinh viên ULIS.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6 LỢI ÍCH CỦA U-LOOP ================= -->
+    <section class="section benefits" id="loi-ich">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__eyebrow">Giá trị mang lại</span>
+          <h2 class="section__title">6 Lợi ích khi đồng hành cùng U-loop</h2>
+          <p class="section__subtitle">
+            Không chỉ là nơi mua bán tiết kiệm, U-loop còn hướng đến sự an toàn, gắn kết cộng đồng
+            và lối sống xanh của sinh viên ULIS.
+          </p>
+        </div>
+
+        <div class="benefits__grid">
+          <!-- Benefit 1 -->
+          <article class="benefit-card">
+            <div class="benefit-card__top">
+              <div class="benefit-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2h0V5z"></path>
+                  <path d="M2 9v1c0 1.1.9 2 2 2h1"></path>
+                  <path d="M16 11h0"></path>
+                </svg>
+              </div>
+              <span class="benefit-card__num">01</span>
+            </div>
+            <h3 class="benefit-card__title">Tiết kiệm chi phí mua sắm</h3>
+            <p class="benefit-card__desc">
+              Sinh viên có thể tìm kiếm và mua lại sách, giáo trình, đồ dùng học tập, quần áo và các
+              vật dụng sinh hoạt đã qua sử dụng với mức giá phù hợp hơn so với việc mua sản phẩm
+              mới. Điều này giúp giảm bớt chi phí học tập và sinh hoạt, đặc biệt đối với những sinh
+              viên có ngân sách cá nhân hạn chế.
+            </p>
+          </article>
+
+          <!-- Benefit 2 -->
+          <article class="benefit-card">
+            <div class="benefit-card__top">
+              <div class="benefit-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <span class="benefit-card__num">02</span>
+            </div>
+            <h3 class="benefit-card__title">Tạo cơ hội thanh lý và tận dụng đồ dùng</h3>
+            <p class="benefit-card__desc">
+              Website cung cấp không gian để sinh viên đăng tải những sản phẩm không còn nhu cầu sử
+              dụng nhưng vẫn đảm bảo giá trị sử dụng. Thay vì bỏ đi hoặc để đồ dùng không được sử
+              dụng trong thời gian dài, người bán có thể tìm được người có nhu cầu, thanh lý sản
+              phẩm và thu hồi một phần chi phí đã bỏ ra.
+            </p>
+          </article>
+
+          <!-- Benefit 3 -->
+          <article class="benefit-card">
+            <div class="benefit-card__top">
+              <div class="benefit-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  <polyline points="11 8 11 11 13 13"></polyline>
+                </svg>
+              </div>
+              <span class="benefit-card__num">03</span>
+            </div>
+            <h3 class="benefit-card__title">Tiết kiệm thời gian và thuận tiện trong tìm kiếm</h3>
+            <p class="benefit-card__desc">
+              Thay vì phải tìm kiếm thông tin từ nhiều hội nhóm Facebook, Zalo hoặc hỏi qua bạn bè,
+              sinh viên có thể truy cập U-loop để tham khảo các sản phẩm được tập hợp trên cùng một
+              nền tảng. Các danh mục sản phẩm rõ ràng giúp người dùng dễ dàng tìm kiếm và lựa chọn
+              mặt hàng phù hợp với nhu cầu cá nhân.
+            </p>
+          </article>
+
+          <!-- Benefit 4 (Highlighted safety card) -->
+          <article class="benefit-card benefit-card--featured">
+            <div class="benefit-card__top">
+              <div class="benefit-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <polyline points="9 12 11 14 15 10"></polyline>
+                </svg>
+              </div>
+              <span class="benefit-card__num">04</span>
+            </div>
+            <h3 class="benefit-card__title">Góp phần nâng cao độ tin cậy và an toàn khi giao dịch</h3>
+            <p class="benefit-card__desc">
+              U-loop hướng đến xây dựng môi trường trao đổi dành riêng cho sinh viên ULIS. Website
+              dự kiến tích hợp cơ chế xác thực tài khoản thông qua thẻ sinh viên kết hợp quét khuôn
+              mặt, cùng các tính năng đánh giá và báo cáo người dùng. Những chức năng này góp phần
+              tăng tính minh bạch, hỗ trợ người mua tìm hiểu thông tin người bán và hạn chế những
+              rủi ro có thể phát sinh trong quá trình giao dịch.
+            </p>
+            <div class="benefit-card__tags">
+              <span>Thẻ SV + Quét khuôn mặt</span>
+              <span>Đánh giá &amp; Báo cáo</span>
+            </div>
+          </article>
+
+          <!-- Benefit 5 -->
+          <article class="benefit-card">
+            <div class="benefit-card__top">
+              <div class="benefit-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </div>
+              <span class="benefit-card__num">05</span>
+            </div>
+            <h3 class="benefit-card__title">Kết nối và xây dựng cộng đồng sinh viên</h3>
+            <p class="benefit-card__desc">
+              Không chỉ là nơi mua bán đồ dùng, U-loop còn tạo điều kiện để sinh viên các khóa kết
+              nối, chia sẻ và hỗ trợ lẫn nhau. Thông qua hoạt động trao đổi, thanh lý và chia sẻ
+              kinh nghiệm sử dụng đồ cũ, website góp phần hình thành một cộng đồng sinh viên thân
+              thiện, chủ động và có tinh thần tương trợ.
+            </p>
+          </article>
+
+          <!-- Benefit 6 -->
+          <article class="benefit-card">
+            <div class="benefit-card__top">
+              <div class="benefit-card__icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                  <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+              </div>
+              <span class="benefit-card__num">06</span>
+            </div>
+            <h3 class="benefit-card__title">Khuyến khích tiêu dùng bền vững và bảo vệ môi trường</h3>
+            <p class="benefit-card__desc">
+              Việc mua bán và trao đổi đồ dùng đã qua sử dụng góp phần kéo dài vòng đời của sản
+              phẩm, hạn chế tình trạng vứt bỏ những vật dụng vẫn còn khả năng sử dụng. Qua đó,
+              U-loop khuyến khích sinh viên hình thành thói quen tiêu dùng tiết kiệm, tái sử dụng
+              hợp lý, giảm thiểu rác thải và nâng cao ý thức bảo vệ môi trường.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ĐÁNH GIÁ TỪ SINH VIÊN ULIS ================= -->
+    <section class="section testimonials" id="danh-gia">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__eyebrow">Phản hồi thực tế</span>
+          <h2 class="section__title">Đánh giá từ sinh viên ULIS</h2>
+          <p class="section__subtitle">
+            Những chia sẻ, góp ý chân thực từ sinh viên các khóa giúp U-loop không ngừng lắng nghe
+            và hoàn thiện trải nghiệm mỗi ngày.
+          </p>
+        </div>
+
+        <div class="testimonials__grid">
+          <!-- Review 1 -->
+          <article class="review-card">
+            <div class="review-card__quote-mark" aria-hidden="true">“</div>
+            <p class="review-card__text">
+              Trước đây mình thường phải tìm mua giáo trình và tài liệu học tập trong các hội nhóm
+              Facebook, nhưng khá mất thời gian vì có nhiều bài đăng trôi đi rất nhanh. Từ khi biết
+              đến U-loop, mình có thể tìm kiếm sản phẩm theo danh mục và mức giá dễ dàng hơn. Mình
+              thấy đây là một ý tưởng khá hữu ích đối với sinh viên, đặc biệt là những bạn muốn tiết
+              kiệm chi phí.
+            </p>
+            <div class="review-card__author">
+              <div class="review-card__avatar" aria-hidden="true">MA</div>
+              <div>
+                <h3 class="review-card__name">Nguyễn Minh Anh</h3>
+                <span class="review-card__role">Sinh viên năm nhất • ULIS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="review-card">
+            <div class="review-card__quote-mark" aria-hidden="true">“</div>
+            <p class="review-card__text">
+              Mình có khá nhiều đồ dùng học tập và một số vật dụng không còn sử dụng đến nhưng vẫn
+              còn tốt. U-loop giúp mình có thêm một kênh để đăng bán và tìm những người thực sự có
+              nhu cầu. Giao diện website khá dễ hiểu, các thông tin về sản phẩm được trình bày tương
+              đối rõ ràng.
+            </p>
+            <div class="review-card__author">
+              <div class="review-card__avatar review-card__avatar--moss" aria-hidden="true">HN</div>
+              <div>
+                <h3 class="review-card__name">Trần Hoàng Nam</h3>
+                <span class="review-card__role">Sinh viên năm hai • ULIS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="review-card">
+            <div class="review-card__quote-mark" aria-hidden="true">“</div>
+            <p class="review-card__text">
+              Mình khá thích ý tưởng xây dựng một website dành riêng cho sinh viên ULIS vì có thể
+              tìm mua những món đồ phù hợp với nhu cầu mà không cần tìm kiếm ở quá nhiều nơi. Tuy
+              nhiên, mình mong muốn website có thêm nhiều đánh giá từ người mua trước để có thể yên
+              tâm hơn khi lựa chọn sản phẩm.
+            </p>
+            <div class="review-card__author">
+              <div class="review-card__avatar review-card__avatar--sage" aria-hidden="true">TH</div>
+              <div>
+                <h3 class="review-card__name">Lê Thu Hà</h3>
+                <span class="review-card__role">Sinh viên năm nhất • ULIS</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 4 -->
+          <article class="review-card">
+            <div class="review-card__quote-mark" aria-hidden="true">“</div>
+            <p class="review-card__text">
+              Mình đánh giá cao ý nghĩa của U-loop vì không chỉ giúp sinh viên tiết kiệm tiền mà còn
+              hạn chế tình trạng lãng phí những món đồ vẫn còn sử dụng tốt. Tuy nhiên, website vẫn
+              còn nhiều hạn chế trong việc phân loại các mặt hàng, thiếu đánh giá khách quan và một
+              số lỗi trong quá trình sử dụng, mình hi vọng web có thể khắc phục được những điều trên
+              và dần trở nên hoàn thiện hơn.
+            </p>
+            <div class="review-card__author">
+              <div class="review-card__avatar review-card__avatar--deep" aria-hidden="true">ĐA</div>
+              <div>
+                <h3 class="review-card__name">Phạm Đức Anh</h3>
+                <span class="review-card__role">Sinh viên năm ba • ULIS</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA BANNER ================= -->
+    <section class="section cta-banner">
+      <div class="container">
+        <div class="cta-banner__box">
+          <div class="cta-banner__content">
+            <h2>Sẵn sàng trao vòng đời mới cho món đồ cũ của bạn?</h2>
+            <p>
+              Đăng sản phẩm lên U-loop để kết nối nhanh chóng với cộng đồng sinh viên ULIS — tiết
+              kiệm hơn, gọn gàng hơn và xanh hơn mỗi ngày.
+            </p>
+          </div>
+          <button type="button" class="btn btn--cta-light btn--lg" data-open-post-modal>
+            <span class="btn__plus" aria-hidden="true">+</span> Đăng sản phẩm ngay
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / THÔNG TIN LIÊN HỆ ================= -->
+  <footer class="footer" id="lien-he">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#top" class="footer__brand-link">
+          <img
+            src="./media/logo.jpg"
+            alt="Logo U-loop"
+            class="footer__logo"
+            width="56"
+            height="56"
+          />
+          <div>
+            <span class="footer__title">U-loop</span>
+            <span class="footer__tagline">U pass. U share. U care.</span>
+          </div>
+        </a>
+        <p class="footer__desc">
+          Nền tảng trao đổi, mua bán đồ dùng cũ dành riêng cho sinh viên Trường Đại học Ngoại ngữ —
+          ĐHQGHN (ULIS). An toàn, minh bạch và hướng tới tiêu dùng bền vững.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h3 class="footer__heading">Điều hướng</h3>
+        <ul class="footer__links">
+          <li><a href="#kham-pha">Khám phá chợ đồ cũ</a></li>
+          <li><a href="#gioi-thieu">Video giới thiệu</a></li>
+          <li><a href="#loi-ich">6 Lợi ích của U-loop</a></li>
+          <li><a href="#danh-gia">Đánh giá từ sinh viên</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col footer__col--contact">
+        <h3 class="footer__heading">Thông tin liên hệ</h3>
+        <ul class="footer__contact-list">
+          <li>
+            <span class="footer__contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="footer__contact-label">Page Facebook</span>
+              <strong>Góc nhà U</strong>
+            </div>
+          </li>
+          <li>
+            <span class="footer__contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </span>
+            <div>
+              <span class="footer__contact-label">Gmail</span>
+              <a href="mailto:GocnhaU@Ulis.vnu.com">GocnhaU@Ulis.vnu.com</a>
+            </div>
+          </li>
+          <li>
+            <span class="footer__contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="footer__contact-label">Hotline</span>
+              <a href="tel:0674381942">0674381942</a>
+            </div>
+          </li>
+          <li>
+            <span class="footer__contact-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div>
+              <span class="footer__contact-label">Thời gian tiếp nhận phản hồi</span>
+              <strong>7h00 – 18h00 (Thứ Hai đến Thứ Sáu hàng tuần)</strong>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© 2026 U-loop — Cộng đồng trao đổi đồ cũ sinh viên ULIS.</p>
+        <p class="footer__bottom-slogan">U pass. U share. U care.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL 1: ĐĂNG SẢN PHẨM ================= -->
+  <div class="modal" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card modal__card--form">
+      <button type="button" class="modal__close" data-close-modal aria-label="Đóng hộp thoại">
+        &times;
+      </button>
+      <div class="modal__header">
+        <span class="modal__eyebrow">Thanh lý nhanh cùng U-loop</span>
+        <h3 class="modal__title" id="postModalTitle">Đăng sản phẩm mới</h3>
+        <p class="modal__subtitle">Điền thông tin rõ ràng giúp các bạn sinh viên ULIS dễ dàng tìm mua.</p>
+      </div>
+
+      <form id="postProductForm" class="form-stack">
+        <div class="form-group">
+          <label for="prodName">Tên sản phẩm <span class="req">*</span></label>
+          <input
+            type="text"
+            id="prodName"
+            name="name"
+            required
+            maxlength="90"
+            placeholder="VD: Giáo trình Hán ngữ quyển 1 + sách bài tập"
+          />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodCategory">Danh mục <span class="req">*</span></label>
+            <select id="prodCategory" name="category" required>
+              <option value="Sách và giáo trình">Sách và giáo trình</option>
+              <option value="Đồ dùng học tập">Đồ dùng học tập</option>
+              <option value="Đồ điện tử">Đồ điện tử</option>
+              <option value="Quần áo">Quần áo</option>
+              <option value="Đồ dùng sinh hoạt">Đồ dùng sinh hoạt</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodPrice">Giá bán (VNĐ) <span class="req">*</span></label>
+            <input
+              type="number"
+              id="prodPrice"
+              name="price"
+              required
+              min="0"
+              step="1000"
+              placeholder="VD: 85000"
+            />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prodCondition">Tình trạng sử dụng <span class="req">*</span></label>
+            <select id="prodCondition" name="condition" required>
+              <option value="Mới 99%">Mới 99%</option>
+              <option value="Mới 95%" selected>Mới 95%</option>
+              <option value="Mới 90%">Mới 90%</option>
+              <option value="Đã qua sử dụng tốt">Đã qua sử dụng tốt</option>
+              <option value="Cũ nhẹ, dùng ổn định">Cũ nhẹ, dùng ổn định</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="prodSeller">Tên người bán (SV ULIS)</label>
+            <input
+              type="text"
+              id="prodSeller"
+              name="seller"
+              maxlength="40"
+              placeholder="VD: Nguyễn Minh Anh (K58)"
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prodDesc">Mô tả ngắn <span class="req">*</span></label>
+          <textarea
+            id="prodDesc"
+            name="description"
+            rows="3"
+            required
+            maxlength="320"
+            placeholder="Mô tả tình trạng thực tế, phụ kiện kèm theo hoặc khu vực giao dịch thuận tiện tại ULIS..."
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="prodImage">Ảnh sản phẩm (tùy chọn — hỗ trợ xem trước)</label>
+          <label class="upload-dropzone" for="prodImage" id="prodImageDropzone">
+            <input type="file" id="prodImage" accept="image/*" hidden />
+            <div class="upload-dropzone__placeholder" id="prodImagePlaceholder">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              <span>Nhấn để chọn ảnh từ máy (JPG, PNG, WEBP)</span>
+              <small>Nếu bỏ trống, U-loop sẽ tự tạo ảnh minh họa theo danh mục</small>
+            </div>
+            <div class="upload-dropzone__preview" id="prodImagePreviewWrap" hidden>
+              <img id="prodImagePreview" src="" alt="Xem trước ảnh sản phẩm" />
+              <button type="button" class="upload-dropzone__remove" id="prodImageRemoveBtn">Đổi / Xóa ảnh</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="modal__form-actions">
+          <button type="button" class="btn btn--outline" data-close-modal>Hủy</button>
+          <button type="submit" class="btn btn--cta">
+            <span class="btn__plus" aria-hidden="true">+</span> Đăng bán ngay
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: CHI TIẾT SẢN PHẨM ================= -->
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card modal__card--detail">
+      <button type="button" class="modal__close" data-close-modal aria-label="Đóng chi tiết sản phẩm">
+        &times;
+      </button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 3: XÁC THỰC TÀI KHOẢN SV ULIS (DEMO) ================= -->
+  <div class="modal" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__card modal__card--verify">
+      <button type="button" class="modal__close" data-close-modal aria-label="Đóng hộp thoại xác thực">
+        &times;
+      </button>
+
+      <div class="modal__header">
+        <span class="modal__eyebrow">Cơ chế an toàn dự kiến</span>
+        <h3 class="modal__title" id="verifyModalTitle">Xác thực tài khoản SV ULIS</h3>
+        <p class="modal__subtitle">
+          Quy trình 2 bước kết hợp thẻ sinh viên và quét khuôn mặt giúp đảm bảo cộng đồng trao đổi tin cậy.
+        </p>
+      </div>
+
+      <!-- Stepper indicator -->
+      <div class="verify-stepper" id="verifyStepper">
+        <div class="verify-step is-active" data-step-indicator="1">
+          <span class="verify-step__num">1</span>
+          <span>Thẻ SV ULIS</span>
+        </div>
+        <div class="verify-step__line"></div>
+        <div class="verify-step" data-step-indicator="2">
+          <span class="verify-step__num">2</span>
+          <span>Quét khuôn mặt</span>
+        </div>
+        <div class="verify-step__line"></div>
+        <div class="verify-step" data-step-indicator="3">
+          <span class="verify-step__num">✓</span>
+          <span>Hoàn tất</span>
+        </div>
+      </div>
+
+      <!-- Step 1: Student ID Upload -->
+      <div class="verify-panel" id="verifyStep1">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="verifyStudentId">Mã sinh viên ULIS</label>
+            <input type="text" id="verifyStudentId" value="23041286" placeholder="VD: 23041286" />
+          </div>
+          <div class="form-group">
+            <label for="verifyFullName">Họ và tên</label>
+            <input type="text" id="verifyFullName" value="Nguyễn Minh Anh" placeholder="Nhập họ tên" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Ảnh mặt trước thẻ sinh viên ULIS</label>
+          <div class="verify-card-upload">
+            <input type="file" id="verifyCardInput" accept="image/*" hidden />
+            <div class="verify-card-preview" id="verifyCardPreview">
+              <div class="verify-card-placeholder" id="verifyCardPlaceholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                <span>Chưa tải ảnh thẻ sinh viên</span>
+              </div>
+              <img id="verifyCardImg" src="" alt="Ảnh thẻ sinh viên ULIS" hidden />
+            </div>
+            <div class="verify-card-actions">
+              <label for="verifyCardInput" class="btn btn--outline btn--sm">Tải ảnh từ máy</label>
+              <button type="button" class="btn btn--soft btn--sm" id="useSampleCardBtn">
+                Dùng thẻ SV mẫu (Demo)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal__form-actions">
+          <button type="button" class="btn btn--outline" data-close-modal>Đóng</button>
+          <button type="button" class="btn btn--cta" id="verifyToStep2Btn">
+            Tiếp tục bước 2 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Face Scan Simulation -->
+      <div class="verify-panel" id="verifyStep2" hidden>
+        <div class="face-scanner" id="faceScanner">
+          <div class="face-scanner__frame">
+            <div class="face-scanner__oval">
+              <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
+            <div class="face-scanner__beam" id="faceScanBeam"></div>
+          </div>
+          <p class="face-scanner__status" id="faceScanStatus">
+            Giữ khuôn mặt trong khung hình và nhấn nút bên dưới để mô phỏng đối chiếu với ảnh thẻ SV.
+          </p>
+          <div class="face-scanner__progress">
+            <div class="face-scanner__bar" id="faceScanBar"></div>
+          </div>
+        </div>
+
+        <div class="modal__form-actions">
+          <button type="button" class="btn btn--outline" id="verifyBackStep1Btn">← Quay lại</button>
+          <button type="button" class="btn btn--cta" id="startFaceScanBtn">
+            Bắt đầu quét khuôn mặt
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Success -->
+      <div class="verify-panel verify-success" id="verifyStep3" hidden>
+        <div class="verify-success__badge" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <h4>Xác thực sinh viên ULIS thành công!</h4>
+        <p id="verifySuccessDesc">
+          Tài khoản của bạn đã được gắn huy hiệu tích xanh <strong>Đã xác thực SV ULIS</strong> khi đăng bán và bình luận trên U-loop.
+        </p>
+        <div class="verify-success__pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/>
+          </svg>
+          <span id="verifyBadgeIdentity">Đã xác thực SV ULIS</span>
+        </div>
+        <div class="modal__form-actions modal__form-actions--center">
+          <button type="button" class="btn btn--outline btn--sm" id="resetVerifyDemoBtn">Thử lại demo</button>
+          <button type="button" class="btn btn--cta" data-close-modal>Hoàn tất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./js/main.js"></script>
+</body>
+</html>
