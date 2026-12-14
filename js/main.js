@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMarketplaceControls();
   initPostProductModal();
   initVerifyModal();
+  initEventModal();
   initGlobalModalClose();
   renderProducts();
 });
@@ -1181,7 +1182,25 @@ function getVerifiedUser() {
   }
 }
 
-/* ================= 7. UNIFIED MODAL & TOAST HELPERS ================= */
+/* ================= 7. MODAL 4: CHI TIẾT SỰ KIỆN ================= */
+function initEventModal() {
+  const modal = document.getElementById("eventModal");
+  if (!modal) return;
+
+  document.querySelectorAll("[data-open-event-modal]").forEach((trigger) => {
+    const handleOpen = () => openModal(modal);
+
+    trigger.addEventListener("click", handleOpen);
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        handleOpen();
+      }
+    });
+  });
+}
+
+/* ================= 8. UNIFIED MODAL & TOAST HELPERS ================= */
 function openModal(modal) {
   if (!modal) return;
   modal.hidden = false;
