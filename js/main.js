@@ -1,9 +1,9 @@
 /* ==========================================================================
-   U-LOOP — Main Interactive Script (Vanilla JS)
+   U-LOOP - Main Interactive Script (Vanilla JS)
    Mock Marketplace, Real-time Search/Filter/Sort, Post/Detail/Verify Modals
    ========================================================================== */
 
-const STORAGE_KEY_PRODUCTS = "uloop_products_v2";
+const STORAGE_KEY_PRODUCTS = "uloop_products_v3";
 const STORAGE_KEY_VERIFIED = "uloop_verified_user_v1";
 
 let allProducts = [];
@@ -88,7 +88,7 @@ function createSampleStudentCardSvg(studentId, fullName) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
-/* ================= INITIAL_PRODUCTS (10 SẢN PHẨM SINH VIÊN ULIS — ẢNH THẬT UNSPLASH) ================= */
+/* ================= INITIAL_PRODUCTS (10 SẢN PHẨM SINH VIÊN ULIS - ẢNH THẬT UNSPLASH) ================= */
 const INITIAL_PRODUCTS = [
   {
     id: "prod-1",
@@ -265,7 +265,7 @@ const INITIAL_PRODUCTS = [
     name: "Cardigan len kem (Freesize)",
     category: "Quần áo",
     price: 120000,
-    condition: "Đã qua sử dụng tốt",
+    condition: "Áo pass lại, tình trạng like new",
     description:
       "Cardigan len mềm mịn, không bai dão, mặc đi học mùa thu đông siêu xinh. Đã giặt sạch thơm trước khi giao.",
     seller: "Hoàng Thảo Vy",
@@ -291,7 +291,7 @@ const INITIAL_PRODUCTS = [
     price: 95000,
     condition: "Mới 90%",
     description:
-      "Kệ gỗ chắc chắn, kích thước gọn 40x20x35cm phù hợp bàn học phòng trọ/KTX, đựng được khoảng 15–20 cuốn giáo trình.",
+      "Kệ gỗ chắc chắn, kích thước gọn 40x20x35cm phù hợp bàn học phòng trọ/KTX, đựng được khoảng 15-20 cuốn giáo trình.",
     seller: "Ngô Minh Quân",
     sellerMajor: "K56 • Ngôn ngữ Nhật",
     verified: true,
@@ -1119,7 +1119,7 @@ function initVerifyModal() {
       const stages = [
         { at: 15, text: "Đang nhận diện khuôn mặt trực tiếp..." },
         { at: 50, text: "Đang trích xuất đặc trưng từ ảnh thẻ SV ULIS..." },
-        { at: 85, text: "Độ khớp khuôn mặt đạt 98.6% — Đang cấp huy hiệu..." },
+        { at: 85, text: "Độ khớp khuôn mặt đạt 98.6%, đang cấp huy hiệu..." },
       ];
 
       scanIntervalId = window.setInterval(() => {

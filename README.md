@@ -1,8 +1,8 @@
-# U-loop — Nền tảng trao đổi & mua bán đồ cũ cho sinh viên ULIS
+# U-loop - Nền tảng trao đổi & mua bán đồ cũ cho sinh viên ULIS
 
 > **U pass. U share. U care.**
 
-Website tĩnh (HTML, CSS, JavaScript thuần) dành riêng cho cộng đồng sinh viên Trường Đại học Ngoại ngữ — ĐHQGHN (ULIS), giúp mua bán, trao đổi đồ dùng cũ an toàn, minh bạch, tiết kiệm chi phí và lan tỏa lối sống tiêu dùng bền vững.
+Website tĩnh (HTML, CSS, JavaScript thuần) dành riêng cho cộng đồng sinh viên Trường Đại học Ngoại ngữ - ĐHQGHN (ULIS), giúp mua bán, trao đổi đồ dùng cũ an toàn, minh bạch, tiết kiệm chi phí và lan tỏa lối sống tiêu dùng bền vững.
 
 **Truy cập website:** https://minh2007afk.github.io/u-loop-web/
 
@@ -34,4 +34,4 @@ u-loop-web/
 - **Page Facebook:** Góc nhà U
 - **Gmail:** GocnhaU@Ulis.vnu.com
 - **Hotline:** 0674381942
-- **Thời gian tiếp nhận phản hồi:** 7h00 – 18h00 (Thứ Hai đến Thứ Sáu hàng tuần)
+- **Thời gian tiếp nhận phản hồi:** 7h00 - 18h00 (Thứ Hai đến Thứ Sáu hàng tuần)
