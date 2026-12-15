@@ -11,8 +11,6 @@ let activeCategory = "all";
 let searchQuery = "";
 let sortOption = "newest";
 let uploadedImageDataUrl = "";
-let verifyCardDataUrl = "";
-let scanIntervalId = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
@@ -64,29 +62,6 @@ function attachImageFallbacks(rootEl) {
       }
     });
   });
-}
-
-function createSampleStudentCardSvg(studentId, fullName) {
-  const safeId = escapeXml(studentId || "23041286");
-  const safeName = escapeXml(fullName || "Nguyễn Minh Anh");
-  const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
-      <rect width="420" height="250" rx="18" fill="#faf8f2" stroke="#498a44" stroke-width="4"/>
-      <rect width="420" height="58" rx="14" fill="#22462b"/>
-      <text x="24" y="28" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#b7e5ad">ĐẠI HỌC QUỐC GIA HÀ NỘI</text>
-      <text x="24" y="47" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">TRƯỜNG ĐẠI HỌC NGOẠI NGỮ (ULIS)</text>
-      <rect x="26" y="78" width="92" height="118" rx="10" fill="#e8f3e4" stroke="#498a44" stroke-width="2.5"/>
-      <circle cx="72" cy="118" r="22" fill="#6da364"/>
-      <path d="M40 182c4-22 18-32 32-32s28 10 32 32" fill="#6da364"/>
-      <text x="138" y="98" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#498a44">THẺ SINH VIÊN • DEMO</text>
-      <text x="138" y="128" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#213526">${safeName}</text>
-      <text x="138" y="154" font-family="Arial, sans-serif" font-size="14" fill="#4a5d4e">MSV: ${safeId}</text>
-      <text x="138" y="178" font-family="Arial, sans-serif" font-size="13" fill="#4a5d4e">Đơn vị: Sinh viên ULIS - VNU</text>
-      <rect x="138" y="196" width="150" height="26" rx="13" fill="#e4f5e9"/>
-      <text x="213" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#1f6b3a">HỢP LỆ • U-LOOP VERIFY</text>
-    </svg>
-  `.trim();
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
 /* ================= INITIAL_PRODUCTS (10 SẢN PHẨM SINH VIÊN ULIS - ẢNH THẬT UNSPLASH) ================= */
@@ -970,22 +945,11 @@ function initVerifyModal() {
   const modal = document.getElementById("verifyModal");
   const step1 = document.getElementById("verifyStep1");
   const step2 = document.getElementById("verifyStep2");
-  const step3 = document.getElementById("verifyStep3");
   const indicators = Array.from(document.querySelectorAll("[data-step-indicator]"));
 
   const studentIdInput = document.getElementById("verifyStudentId");
   const fullNameInput = document.getElementById("verifyFullName");
-  const cardInput = document.getElementById("verifyCardInput");
-  const cardImg = document.getElementById("verifyCardImg");
-  const cardPlaceholder = document.getElementById("verifyCardPlaceholder");
-  const useSampleBtn = document.getElementById("useSampleCardBtn");
-  const toStep2Btn = document.getElementById("verifyToStep2Btn");
-  const backStep1Btn = document.getElementById("verifyBackStep1Btn");
-
-  const faceScanner = document.getElementById("faceScanner");
-  const faceScanStatus = document.getElementById("faceScanStatus");
-  const faceScanBar = document.getElementById("faceScanBar");
-  const startFaceScanBtn = document.getElementById("startFaceScanBtn");
+  const confirmBtn = document.getElementById("verifyConfirmBtn");
 
   const badgeIdentity = document.getElementById("verifyBadgeIdentity");
   const resetVerifyBtn = document.getElementById("resetVerifyDemoBtn");
@@ -995,30 +959,12 @@ function initVerifyModal() {
   const setVerifyStep = (stepNumber) => {
     if (step1) step1.hidden = stepNumber !== 1;
     if (step2) step2.hidden = stepNumber !== 2;
-    if (step3) step3.hidden = stepNumber !== 3;
 
     indicators.forEach((el) => {
       const idx = Number(el.dataset.stepIndicator);
       el.classList.toggle("is-active", idx === stepNumber);
       el.classList.toggle("is-done", idx < stepNumber);
     });
-  };
-
-  const resetScannerUi = () => {
-    if (scanIntervalId) {
-      window.clearInterval(scanIntervalId);
-      scanIntervalId = null;
-    }
-    if (faceScanner) faceScanner.classList.remove("is-scanning");
-    if (faceScanBar) faceScanBar.style.width = "0%";
-    if (faceScanStatus) {
-      faceScanStatus.textContent =
-        "Giữ khuôn mặt trong khung hình và nhấn nút bên dưới để mô phỏng đối chiếu với ảnh thẻ SV.";
-    }
-    if (startFaceScanBtn) {
-      startFaceScanBtn.disabled = false;
-      startFaceScanBtn.textContent = "Bắt đầu quét khuôn mặt";
-    }
   };
 
   const updateHeaderVerifyButtons = () => {
@@ -1035,13 +981,12 @@ function initVerifyModal() {
 
   document.querySelectorAll("[data-open-verify-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      resetScannerUi();
       const verified = getVerifiedUser();
       if (verified) {
         if (badgeIdentity) {
           badgeIdentity.textContent = `${verified.fullName} • MSV ${verified.studentId} (ULIS)`;
         }
-        setVerifyStep(3);
+        setVerifyStep(2);
       } else {
         setVerifyStep(1);
       }
@@ -1049,109 +994,30 @@ function initVerifyModal() {
     });
   });
 
-  if (cardInput) {
-    cardInput.addEventListener("change", () => {
-      const file = cardInput.files && cardInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        verifyCardDataUrl = String(e.target.result || "");
-        if (cardImg) {
-          cardImg.src = verifyCardDataUrl;
-          cardImg.hidden = false;
-        }
-        if (cardPlaceholder) cardPlaceholder.hidden = true;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  if (useSampleBtn) {
-    useSampleBtn.addEventListener("click", () => {
-      const sid = studentIdInput ? studentIdInput.value.trim() : "23041286";
-      const fname = fullNameInput ? fullNameInput.value.trim() : "Nguyễn Minh Anh";
-      verifyCardDataUrl = createSampleStudentCardSvg(sid, fname);
-      if (cardImg) {
-        cardImg.src = verifyCardDataUrl;
-        cardImg.hidden = false;
-      }
-      if (cardPlaceholder) cardPlaceholder.hidden = true;
-      showToast("Đã tải ảnh thẻ sinh viên ULIS mẫu cho phần demo.");
-    });
-  }
-
-  if (toStep2Btn) {
-    toStep2Btn.addEventListener("click", () => {
+  if (confirmBtn) {
+    confirmBtn.addEventListener("click", () => {
       const sid = studentIdInput ? studentIdInput.value.trim() : "";
       const fname = fullNameInput ? fullNameInput.value.trim() : "";
       if (!sid || !fname) {
         showToast("Vui lòng nhập Mã sinh viên và Họ tên trước khi tiếp tục.", "warning");
         return;
       }
-      if (!verifyCardDataUrl) {
-        // Auto-load sample card if user clicks next directly during presentation
-        verifyCardDataUrl = createSampleStudentCardSvg(sid, fname);
-        if (cardImg) {
-          cardImg.src = verifyCardDataUrl;
-          cardImg.hidden = false;
-        }
-        if (cardPlaceholder) cardPlaceholder.hidden = true;
+
+      const userObj = {
+        studentId: sid,
+        fullName: fname,
+        verifiedAt: Date.now(),
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY_VERIFIED, JSON.stringify(userObj));
+      } catch (_) {}
+
+      if (badgeIdentity) {
+        badgeIdentity.textContent = `${userObj.fullName} • MSV ${userObj.studentId} (ULIS)`;
       }
-      resetScannerUi();
+      updateHeaderVerifyButtons();
       setVerifyStep(2);
-    });
-  }
-
-  if (backStep1Btn) {
-    backStep1Btn.addEventListener("click", () => {
-      resetScannerUi();
-      setVerifyStep(1);
-    });
-  }
-
-  if (startFaceScanBtn) {
-    startFaceScanBtn.addEventListener("click", () => {
-      resetScannerUi();
-      startFaceScanBtn.disabled = true;
-      startFaceScanBtn.textContent = "Đang quét...";
-      if (faceScanner) faceScanner.classList.add("is-scanning");
-
-      let progress = 0;
-      const stages = [
-        { at: 15, text: "Đang nhận diện khuôn mặt trực tiếp..." },
-        { at: 50, text: "Đang trích xuất đặc trưng từ ảnh thẻ SV ULIS..." },
-        { at: 85, text: "Độ khớp khuôn mặt đạt 98.6%, đang cấp huy hiệu..." },
-      ];
-
-      scanIntervalId = window.setInterval(() => {
-        progress += 10;
-        if (faceScanBar) faceScanBar.style.width = `${Math.min(progress, 100)}%`;
-
-        const stage = stages.find((s) => progress >= s.at && progress < s.at + 15);
-        if (stage && faceScanStatus) faceScanStatus.textContent = stage.text;
-
-        if (progress >= 100) {
-          window.clearInterval(scanIntervalId);
-          scanIntervalId = null;
-          if (faceScanner) faceScanner.classList.remove("is-scanning");
-
-          const userObj = {
-            studentId: (studentIdInput?.value || "23041286").trim(),
-            fullName: (fullNameInput?.value || "Nguyễn Minh Anh").trim(),
-            verifiedAt: Date.now(),
-          };
-          try {
-            localStorage.setItem(STORAGE_KEY_VERIFIED, JSON.stringify(userObj));
-          } catch (_) {}
-
-          if (badgeIdentity) {
-            badgeIdentity.textContent = `${userObj.fullName} • MSV ${userObj.studentId} (ULIS)`;
-          }
-          updateHeaderVerifyButtons();
-          setVerifyStep(3);
-          showToast("Xác thực sinh viên ULIS thành công! Huy hiệu tích xanh đã được kích hoạt.");
-        }
-      }, 210);
+      showToast("Xác thực sinh viên ULIS thành công! Huy hiệu tích xanh đã được kích hoạt.");
     });
   }
 
@@ -1160,14 +1026,7 @@ function initVerifyModal() {
       try {
         localStorage.removeItem(STORAGE_KEY_VERIFIED);
       } catch (_) {}
-      verifyCardDataUrl = "";
-      if (cardImg) {
-        cardImg.src = "";
-        cardImg.hidden = true;
-      }
-      if (cardPlaceholder) cardPlaceholder.hidden = false;
       updateHeaderVerifyButtons();
-      resetScannerUi();
       setVerifyStep(1);
     });
   }
@@ -1210,10 +1069,6 @@ function openModal(modal) {
 function closeModal(modal) {
   if (!modal) return;
   modal.hidden = true;
-  if (scanIntervalId) {
-    window.clearInterval(scanIntervalId);
-    scanIntervalId = null;
-  }
   const stillOpen = document.querySelector(".modal:not([hidden])");
   if (!stillOpen) {
     document.body.style.overflow = "";
