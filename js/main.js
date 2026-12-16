@@ -11,6 +11,8 @@ let activeCategory = "all";
 let searchQuery = "";
 let sortOption = "newest";
 let uploadedImageDataUrl = "";
+let verifyCardDataUrl = "";
+let reopenPostAfterVerify = false;
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
@@ -62,6 +64,29 @@ function attachImageFallbacks(rootEl) {
       }
     });
   });
+}
+
+function createSampleStudentCardSvg(studentId, fullName) {
+  const safeId = escapeXml(studentId || "23041286");
+  const safeName = escapeXml(fullName || "Nguyễn Minh Anh");
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 250" width="420" height="250">
+      <rect width="420" height="250" rx="18" fill="#faf8f2" stroke="#498a44" stroke-width="4"/>
+      <rect width="420" height="58" rx="14" fill="#22462b"/>
+      <text x="24" y="28" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#b7e5ad">ĐẠI HỌC QUỐC GIA HÀ NỘI</text>
+      <text x="24" y="47" font-family="Arial, sans-serif" font-size="15" font-weight="700" fill="#ffffff">TRƯỜNG ĐẠI HỌC NGOẠI NGỮ (ULIS)</text>
+      <rect x="26" y="78" width="92" height="118" rx="10" fill="#e8f3e4" stroke="#498a44" stroke-width="2.5"/>
+      <circle cx="72" cy="118" r="22" fill="#6da364"/>
+      <path d="M40 182c4-22 18-32 32-32s28 10 32 32" fill="#6da364"/>
+      <text x="138" y="98" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#498a44">THẺ SINH VIÊN • DEMO</text>
+      <text x="138" y="128" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#213526">${safeName}</text>
+      <text x="138" y="154" font-family="Arial, sans-serif" font-size="14" fill="#4a5d4e">MSV: ${safeId}</text>
+      <text x="138" y="178" font-family="Arial, sans-serif" font-size="13" fill="#4a5d4e">Đơn vị: Sinh viên ULIS - VNU</text>
+      <rect x="138" y="196" width="150" height="26" rx="13" fill="#e4f5e9"/>
+      <text x="213" y="213" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" font-weight="700" fill="#1f6b3a">HỢP LỆ • U-LOOP VERIFY</text>
+    </svg>
+  `.trim();
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
 /* ================= INITIAL_PRODUCTS (10 SẢN PHẨM SINH VIÊN ULIS - ẢNH THẬT UNSPLASH) ================= */
@@ -638,6 +663,28 @@ function renderProducts() {
 }
 
 /* ================= 4. MODAL 1: ĐĂNG SẢN PHẨM ================= */
+function syncPostModalVerifyState() {
+  const verified = getVerifiedUser();
+  const verifyNotice = document.getElementById("postVerifyNotice");
+  const verifiedBanner = document.getElementById("postVerifiedBanner");
+  const verifiedText = document.getElementById("postVerifiedText");
+  const submitBtn = document.getElementById("postSubmitBtn");
+  const sellerInput = document.getElementById("prodSeller");
+
+  if (verifyNotice) verifyNotice.hidden = Boolean(verified);
+  if (verifiedBanner) verifiedBanner.hidden = !verified;
+  if (verifiedText && verified) {
+    verifiedText.textContent = `Đã xác thực: ${verified.fullName} • MSV ${verified.studentId} - Bạn có thể đăng bán sản phẩm.`;
+  }
+  if (submitBtn) {
+    submitBtn.disabled = !verified;
+    submitBtn.title = verified ? "" : "Vui lòng xác thực sinh viên ULIS trước khi đăng bán";
+  }
+  if (verified && sellerInput && !sellerInput.value.trim()) {
+    sellerInput.value = verified.fullName;
+  }
+}
+
 function initPostProductModal() {
   const modal = document.getElementById("postModal");
   const form = document.getElementById("postProductForm");
@@ -647,6 +694,8 @@ function initPostProductModal() {
   const placeholder = document.getElementById("prodImagePlaceholder");
   const removeBtn = document.getElementById("prodImageRemoveBtn");
   const sellerInput = document.getElementById("prodSeller");
+  const openVerifyBtn = document.getElementById("postOpenVerifyBtn");
+  const verifyModal = document.getElementById("verifyModal");
 
   if (!modal || !form) return;
 
@@ -658,15 +707,27 @@ function initPostProductModal() {
     if (placeholder) placeholder.hidden = false;
   };
 
+  syncPostModalVerifyState();
+
   document.querySelectorAll("[data-open-post-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const verified = getVerifiedUser();
-      if (verified && sellerInput && !sellerInput.value.trim()) {
-        sellerInput.value = verified.fullName;
-      }
+      syncPostModalVerifyState();
       openModal(modal);
     });
   });
+
+  if (openVerifyBtn && verifyModal) {
+    openVerifyBtn.addEventListener("click", () => {
+      reopenPostAfterVerify = true;
+      closeModal(modal);
+      const verifyTrigger = document.querySelector("[data-open-verify-modal]");
+      if (verifyTrigger) {
+        verifyTrigger.click();
+      } else {
+        openModal(verifyModal);
+      }
+    });
+  }
 
   if (imageInput) {
     imageInput.addEventListener("change", () => {
@@ -701,6 +762,13 @@ function initPostProductModal() {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 
+    const verifiedUser = getVerifiedUser();
+    if (!verifiedUser) {
+      syncPostModalVerifyState();
+      showToast("Bạn cần xác thực sinh viên ULIS trước khi đăng bán sản phẩm.", "warning");
+      return;
+    }
+
     const name = document.getElementById("prodName").value.trim();
     const category = document.getElementById("prodCategory").value;
     const price = Number(document.getElementById("prodPrice").value);
@@ -713,8 +781,7 @@ function initPostProductModal() {
       return;
     }
 
-    const verifiedUser = getVerifiedUser();
-    const sellerName = sellerRaw || (verifiedUser ? verifiedUser.fullName : "Sinh viên ULIS");
+    const sellerName = sellerRaw || verifiedUser.fullName;
 
     const newProduct = {
       id: `prod-${Date.now()}`,
@@ -943,18 +1010,47 @@ function openDetailModal(product) {
 /* ================= 6. MODAL 3: XÁC THỰC TÀI KHOẢN SV ULIS (DEMO) ================= */
 function initVerifyModal() {
   const modal = document.getElementById("verifyModal");
+  const postModal = document.getElementById("postModal");
   const step1 = document.getElementById("verifyStep1");
   const step2 = document.getElementById("verifyStep2");
   const indicators = Array.from(document.querySelectorAll("[data-step-indicator]"));
 
   const studentIdInput = document.getElementById("verifyStudentId");
   const fullNameInput = document.getElementById("verifyFullName");
+  const cardUploadBox = document.getElementById("verifyCardUpload");
+  const cardInput = document.getElementById("verifyCardInput");
+  const cardImg = document.getElementById("verifyCardImg");
+  const cardPlaceholder = document.getElementById("verifyCardPlaceholder");
+  const useSampleCardBtn = document.getElementById("useSampleCardBtn");
+  const removeCardBtn = document.getElementById("removeVerifyCardBtn");
   const confirmBtn = document.getElementById("verifyConfirmBtn");
+  const doneBtn = document.getElementById("verifyDoneBtn");
 
   const badgeIdentity = document.getElementById("verifyBadgeIdentity");
   const resetVerifyBtn = document.getElementById("resetVerifyDemoBtn");
 
   if (!modal) return;
+
+  const setVerifyCardPreview = (dataUrl) => {
+    verifyCardDataUrl = dataUrl || "";
+    if (cardUploadBox) cardUploadBox.classList.remove("is-invalid");
+    if (verifyCardDataUrl) {
+      if (cardImg) {
+        cardImg.src = verifyCardDataUrl;
+        cardImg.hidden = false;
+      }
+      if (cardPlaceholder) cardPlaceholder.hidden = true;
+      if (removeCardBtn) removeCardBtn.hidden = false;
+    } else {
+      if (cardInput) cardInput.value = "";
+      if (cardImg) {
+        cardImg.src = "";
+        cardImg.hidden = true;
+      }
+      if (cardPlaceholder) cardPlaceholder.hidden = false;
+      if (removeCardBtn) removeCardBtn.hidden = true;
+    }
+  };
 
   const setVerifyStep = (stepNumber) => {
     if (step1) step1.hidden = stepNumber !== 1;
@@ -988,11 +1084,44 @@ function initVerifyModal() {
         }
         setVerifyStep(2);
       } else {
+        if (cardUploadBox) cardUploadBox.classList.remove("is-invalid");
         setVerifyStep(1);
       }
       openModal(modal);
     });
   });
+
+  if (cardInput) {
+    cardInput.addEventListener("change", () => {
+      const file = cardInput.files && cardInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WEBP).", "warning");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setVerifyCardPreview(String(e.target.result || ""));
+        showToast("Đã tải ảnh thẻ sinh viên ULIS.");
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (useSampleCardBtn) {
+    useSampleCardBtn.addEventListener("click", () => {
+      const sid = studentIdInput ? studentIdInput.value.trim() : "23041286";
+      const fname = fullNameInput ? fullNameInput.value.trim() : "Nguyễn Minh Anh";
+      setVerifyCardPreview(createSampleStudentCardSvg(sid, fname));
+      showToast("Đã tải ảnh thẻ sinh viên ULIS mẫu cho phần demo.");
+    });
+  }
+
+  if (removeCardBtn) {
+    removeCardBtn.addEventListener("click", () => {
+      setVerifyCardPreview("");
+    });
+  }
 
   if (confirmBtn) {
     confirmBtn.addEventListener("click", () => {
@@ -1002,10 +1131,16 @@ function initVerifyModal() {
         showToast("Vui lòng nhập Mã sinh viên và Họ tên trước khi tiếp tục.", "warning");
         return;
       }
+      if (!verifyCardDataUrl) {
+        if (cardUploadBox) cardUploadBox.classList.add("is-invalid");
+        showToast("Vui lòng tải ảnh mặt trước thẻ sinh viên ULIS trước khi xác thực.", "warning");
+        return;
+      }
 
       const userObj = {
         studentId: sid,
         fullName: fname,
+        hasStudentCard: true,
         verifiedAt: Date.now(),
       };
       try {
@@ -1016,8 +1151,21 @@ function initVerifyModal() {
         badgeIdentity.textContent = `${userObj.fullName} • MSV ${userObj.studentId} (ULIS)`;
       }
       updateHeaderVerifyButtons();
+      syncPostModalVerifyState();
       setVerifyStep(2);
       showToast("Xác thực sinh viên ULIS thành công! Huy hiệu tích xanh đã được kích hoạt.");
+    });
+  }
+
+  if (doneBtn) {
+    doneBtn.addEventListener("click", () => {
+      if (reopenPostAfterVerify && getVerifiedUser() && postModal) {
+        reopenPostAfterVerify = false;
+        syncPostModalVerifyState();
+        openModal(postModal);
+      } else {
+        reopenPostAfterVerify = false;
+      }
     });
   }
 
@@ -1026,7 +1174,9 @@ function initVerifyModal() {
       try {
         localStorage.removeItem(STORAGE_KEY_VERIFIED);
       } catch (_) {}
+      setVerifyCardPreview("");
       updateHeaderVerifyButtons();
+      syncPostModalVerifyState();
       setVerifyStep(1);
     });
   }
@@ -1069,6 +1219,9 @@ function openModal(modal) {
 function closeModal(modal) {
   if (!modal) return;
   modal.hidden = true;
+  if (modal.id === "verifyModal") {
+    reopenPostAfterVerify = false;
+  }
   const stillOpen = document.querySelector(".modal:not([hidden])");
   if (!stillOpen) {
     document.body.style.overflow = "";

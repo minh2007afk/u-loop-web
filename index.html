@@ -769,13 +769,26 @@
         <p class="modal__subtitle">Điền thông tin rõ ràng giúp các bạn sinh viên ULIS dễ dàng tìm mua.</p>
       </div>
 
-      <div class="modal__notice" role="note">
+      <div class="modal__notice" id="postVerifyNotice" role="alert">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="12"></line>
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
         </svg>
-        <span>Lưu ý: Cần xác thực sinh viên trước khi đăng bán sản phẩm.</span>
+        <div class="modal__notice-content">
+          <span>Lưu ý: Cần xác thực sinh viên ULIS trước khi đăng bán sản phẩm.</span>
+          <button type="button" class="modal__notice-action" id="postOpenVerifyBtn">
+            Xác thực SV ngay →
+          </button>
+        </div>
+      </div>
+
+      <div class="modal__notice modal__notice--verified" id="postVerifiedBanner" role="status" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+        <span id="postVerifiedText">Đã xác thực SV ULIS - Bạn có thể đăng bán sản phẩm.</span>
       </div>
 
       <form id="postProductForm" class="form-stack">
@@ -875,7 +888,7 @@
 
         <div class="modal__form-actions">
           <button type="button" class="btn btn--outline" data-close-modal>Hủy</button>
-          <button type="submit" class="btn btn--cta">
+          <button type="submit" class="btn btn--cta" id="postSubmitBtn">
             <span class="btn__plus" aria-hidden="true">+</span> Đăng bán ngay
           </button>
         </div>
@@ -906,7 +919,7 @@
         <span class="modal__eyebrow">Cơ chế an toàn dự kiến</span>
         <h3 class="modal__title" id="verifyModalTitle">Xác thực tài khoản SV ULIS</h3>
         <p class="modal__subtitle">
-          Nhập thông tin sinh viên ULIS và nhấn tiếp tục để xác thực tài khoản nhanh chóng.
+          Nhập thông tin và tải ảnh thẻ sinh viên ULIS để xác thực tài khoản nhanh chóng.
         </p>
       </div>
 
@@ -914,7 +927,7 @@
       <div class="verify-stepper" id="verifyStepper">
         <div class="verify-step is-active" data-step-indicator="1">
           <span class="verify-step__num">1</span>
-          <span>Thông tin SV</span>
+          <span>Thông tin &amp; Thẻ SV</span>
         </div>
         <div class="verify-step__line"></div>
         <div class="verify-step" data-step-indicator="2">
@@ -923,23 +936,49 @@
         </div>
       </div>
 
-      <!-- Step 1: Student Info -->
-      <div class="verify-panel" id="verifyStep1">
+      <!-- Step 1: Student Info & Student Card -->
+      <div class="verify-panel form-stack" id="verifyStep1">
         <div class="form-row">
           <div class="form-group">
-            <label for="verifyStudentId">Mã sinh viên ULIS</label>
-            <input type="text" id="verifyStudentId" value="23041286" placeholder="VD: 23041286" />
+            <label for="verifyStudentId">Mã sinh viên ULIS <span class="req">*</span></label>
+            <input type="text" id="verifyStudentId" value="23041286" placeholder="VD: 23041286" required />
           </div>
           <div class="form-group">
-            <label for="verifyFullName">Họ và tên</label>
-            <input type="text" id="verifyFullName" value="Nguyễn Minh Anh" placeholder="Nhập họ tên" />
+            <label for="verifyFullName">Họ và tên <span class="req">*</span></label>
+            <input type="text" id="verifyFullName" value="Nguyễn Minh Anh" placeholder="Nhập họ tên" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="verifyCardInput">Ảnh mặt trước thẻ sinh viên ULIS <span class="req">*</span></label>
+          <div class="verify-card-upload" id="verifyCardUpload">
+            <input type="file" id="verifyCardInput" accept="image/*" hidden />
+            <div class="verify-card-preview" id="verifyCardPreview">
+              <div class="verify-card-placeholder" id="verifyCardPlaceholder">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+                <span>Chưa tải ảnh thẻ sinh viên (bắt buộc)</span>
+              </div>
+              <img id="verifyCardImg" src="" alt="Ảnh thẻ sinh viên ULIS" hidden />
+            </div>
+            <div class="verify-card-actions">
+              <label for="verifyCardInput" class="btn btn--outline btn--sm">Tải ảnh từ máy</label>
+              <button type="button" class="btn btn--soft btn--sm" id="useSampleCardBtn">
+                Dùng thẻ SV mẫu (Demo)
+              </button>
+              <button type="button" class="btn btn--outline btn--sm" id="removeVerifyCardBtn" hidden>
+                Xóa ảnh
+              </button>
+            </div>
           </div>
         </div>
 
         <div class="modal__form-actions">
           <button type="button" class="btn btn--outline" data-close-modal>Đóng</button>
           <button type="button" class="btn btn--cta" id="verifyConfirmBtn">
-            Tiếp tục →
+            Xác thực ngay →
           </button>
         </div>
       </div>
@@ -963,7 +1002,7 @@
         </div>
         <div class="modal__form-actions modal__form-actions--center">
           <button type="button" class="btn btn--outline btn--sm" id="resetVerifyDemoBtn">Thử lại demo</button>
-          <button type="button" class="btn btn--cta" data-close-modal>Hoàn tất</button>
+          <button type="button" class="btn btn--cta" id="verifyDoneBtn" data-close-modal>Hoàn tất</button>
         </div>
       </div>
     </div>
